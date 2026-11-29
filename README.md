@@ -5,6 +5,11 @@ Java program to track macros of meals
 
 I want to solve calorie, and eventually macro tracking custom recipes for foods or drinks. Many calorie trackers don't have it for free or make it clunky to use.
 
+## Video Walkthrough
+
+https://youtu.be/S01WhqrRRhQ
+ (There was a slight error at the end, I had to edit it with voice over)
+
 ## How It Works
 
 Welcomes user and then asks user whether they want to view meals or create a new one. Meals are stored in a .txt file, Meals.txt, which will be stored locally and then read on start of the program
