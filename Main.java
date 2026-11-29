@@ -347,11 +347,14 @@ public class Main {
         boolean manual = false;
         boolean loop = true;
         IO.println("Enter Ingredients for the meal (type 'done' when finished):");
+        // if theres no api key, switch to manual input
         if (System.getenv("FDC_API_KEY") == null) {
             IO.println("No API Key, must manually input ingredients");
             manual = true;
         } else {
+            // continuous loop to keep asking for ingredients
             while(loop) {
+                // ask if they want to choose between manual or search
                 String choice = IO.readln("Would you like to search or manually input ingredients? (Type Manual or Search)\n");
                 switch (choice.toLowerCase()) {
                     case "manual" -> {
@@ -359,6 +362,7 @@ public class Main {
                         loop = false;
                     }
                     case "search" -> {
+                        //make sure ingredient isn't blank
                         String ingredient = IO.readln("What is the name of your Ingredient?\n");
                         while (true) {
                             if (ingredient.strip().isEmpty()) {
@@ -367,8 +371,12 @@ public class Main {
                                 break;
                             }
                         }
+                        // look for top 5 results of ingredient name using helper class
                         String[] results = FoodAPIClient.searchItem(ingredient);
 
+                        // checks to see if any ingredients were found
+                        // if none, then get out and switch to manual entry
+                        // also helps with verifying typos and not crashing
                         if (results == null || results.length == 0) {
                             IO.println("No ingredients found. Switching to manual entry");
                             manual = true;
@@ -376,10 +384,12 @@ public class Main {
                             break;
                         }
 
+                        //print all the results out
                         for (int i = 0; i < results.length; i++) {
                             IO.println((i + 1) + ". " + results[i]);
                         }
 
+                        //while loop to ask continuously for what ingredient the user choses
                         int ingredientChoice = -1;
                         while (true) {
                             try {
@@ -390,10 +400,12 @@ public class Main {
                             if (ingredientChoice - 1 >= 0 && ingredientChoice - 1 <= results.length - 1) {
                                 int fdcIdIndex = results[ingredientChoice - 1].indexOf("ID: ");
                                 String fdcId = results[ingredientChoice - 1].substring(fdcIdIndex + 4);
+                                //search and gather ingredient info using helper class for the ingredient the user chose
                                 Ingredients userIngredient = FoodAPIClient.searchFDCID(fdcId);
                                 if (userIngredient == null) {
                                     break;
                                 }
+                                // add the ingredient
                                 IO.println("Ingredient added: " + userIngredient.toString());
                                 meal.addIngredient(userIngredient);
                                 break;
@@ -401,6 +413,8 @@ public class Main {
                                 IO.println("Please enter a number in between 1 and " + results.length);
                             }
                         }
+
+                        //loop to ask user whether they want to add another ingredient
                         String again = IO.readln("Would you like to enter another ingredient? (y/n)\n");
                         while (!again.equalsIgnoreCase("y") && !again.equalsIgnoreCase("n")) {
                             again = IO.readln("Please enter a proper choice\n");
