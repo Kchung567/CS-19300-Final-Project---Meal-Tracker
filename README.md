@@ -5,7 +5,7 @@ Java program to track macros of meals
 
 I want to solve calorie, and eventually macro tracking custom recipes for foods or drinks. Many calorie trackers don't have it for free or make it clunky to use.
 
-## Video Walkthrough
+## Demo
 
 https://youtu.be/S01WhqrRRhQ
  (There was a slight error at the end, I had to edit it with voice over)
@@ -74,9 +74,16 @@ Before running this project, install:
 
 Clone Repository
 
+In VS code you can either use the clone git repository feature and plug in the repo link to clone. This only works if you have git desktop installed.
+   
+   https://github.com/Kchung567/CS-19300-Final-Project---Meal-Tracker.git
+
+If not, in your terminal, go to your desired folder (using cd and then the path to your folder), wherever you want to store the repo, and then use this command:
 ```bash
 git clone https://github.com/Kchung567/CS-19300-Final-Project---Meal-Tracker.git
 ```
+Afterwards, find and open the folder in VS code
+   File -> Open Folder -> Select CS-19300-Final-Project---Meal-Tracker
 
 ## Optional: USDA API Key Setup (Only do if you want to use the Search feature
 
